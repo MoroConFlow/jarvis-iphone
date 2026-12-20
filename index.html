@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>JARVIS</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#050b14;color:#e8f7ff;font-family:Arial;text-align:center;padding:35px 20px}
+
+h1{letter-spacing:7px;color:#55dfff}
+
+p{color:#8da9bb}
+
+.orb{width:190px;height:190px;margin:65px auto 35px;border-radius:50%;border:3px solid #35cfff;box-shadow:0 0 35px #087ba8,inset 0 0 35px #087ba8;display:grid;place-items:center;animation:pulse 3s infinite}
+
+.orb span{font-size:65px;color:#65eaff}
+
+@keyframes pulse{50%{box-shadow:0 0 65px #16b9ff,inset 0 0 50px #087ba8}}
+
+button{background:#087da8;color:white;border:1px solid #50dfff;padding:15px 25px;border-radius:30px;font-size:16px;margin:8px}
+
+input{width:90%;padding:15px;border-radius:20px;border:1px solid #35cfff;background:#101d2b;color:white;margin-top:25px}
+
+#respuesta{margin:25px auto;max-width:400px;color:#9beaff;min-height:50px}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S.</h1>
+
+<p>ASISTENTE PERSONAL · ONLINE</p>
+
+<div class="orb"><span>J</span></div>
+
+<p id="estado">SISTEMA PREPARADO</p>
+
+<div id="respuesta">Buenas. Soy JARVIS. ¿En qué puedo ayudarte?</div>
+
+<input id="mensaje" placeholder="Habla conmigo o escribe...">
+
+<br>
+
+<button onclick="enviar()">ENVIAR</button>
+
+<button onclick="escuchar()">🎙 HABLAR</button>
+
+<script>
+
+function responder(t){
+
+let r="Todavía estoy aprendiendo. Pronto podré ayudarte con más tareas.";
+
+if(t.includes("hola"))r="Hola. ¿Qué necesitas?";
+
+if(t.includes("hora"))r="Puedes consultar la hora en tu iPhone.";
+
+if(t.includes("quién eres"))r="Soy JARVIS, tu asistente personal.";
+
+if(t.includes("gracias"))r="Para eso estoy. ¿Algo más?";
+
+document.getElementById("respuesta").textContent=r;
+
+speechSynthesis.cancel();
+
+speechSynthesis.speak(new SpeechSynthesisUtterance(r));
+
+}
+
+function enviar(){
+
+let i=document.getElementById("mensaje");
+
+if(!i.value.trim())return;
+
+responder(i.value.toLowerCase());
+
+i.value="";
+
+}
+
+function escuchar(){
+
+let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(!R){alert("Usa Safari o un navegador compatible para probar la voz.");return;}
+
+let rec=new R();
+
+rec.lang="es-ES";
+
+document.getElementById("estado").textContent="ESCUCHANDO...";
+
+rec.onresult=e=>{
+
+document.getElementById("mensaje").value=e.results[0][0].transcript;
+
+enviar();
+
+document.getElementById("estado").textContent="SISTEMA PREPARADO";
+
+};
+
+rec.onerror=()=>document.getElementById("estado").textContent="INTÉNTALO DE NUEVO";
+
+rec.start();
+
+}
+
+</script>
+
+</body>
+
+</html>
